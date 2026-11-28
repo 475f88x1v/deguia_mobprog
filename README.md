@@ -17,7 +17,7 @@ Separating this into its own widget keeps `newsfeed_card.dart` cleaner, easier t
 
 ---
 
-## Lab Activity 1 Enhancement: Discussion
+## Lab Activity 2 Enhancement: Discussion
 
 **Laboratory Discussion: Discuss how you manage to do the posts and the notifications efficiently. Also, how you’ve accomplished the enhancement, state the challenges, and how you addressed them.**
 
