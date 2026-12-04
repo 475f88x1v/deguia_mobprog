@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:deguia_mobprog/constant.dart';
 import 'package:deguia_mobprog/screens/newsfeed_screen.dart';
 import 'package:deguia_mobprog/screens/notification_screen.dart';
+import 'package:deguia_mobprog/screens/profile_screen.dart';
 import 'package:deguia_mobprog/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -18,7 +19,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final PageController _pageController = PageController();
 
-  final List<String> _titles = ['ZAPP', 'Notifications', 'Profile'];
+  final List<String> _titles = [
+    'ZAPP',
+    'Notifications',
+    'Zyrell Grace De Guia',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsfeedScreen(),
           NotificationScreen(),
-          Center(child: Text('Profile Screen')),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {

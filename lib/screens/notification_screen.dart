@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../widgets/notification_widget.dart';
+import '../widgets/custom_info.dart';
 
 class _NotifData {
   final String name;
@@ -135,7 +135,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, index) => const Divider(),
         itemBuilder: (context, index) {
           final notif = _notifications[index];
-          return NotificationWidget(
+          return CustomInfo(
             name: notif.name,
             post: notif.post,
             description: notif.description,

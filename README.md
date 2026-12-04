@@ -1,10 +1,6 @@
 # deguia_mobprog
 
-Lab Activity 1A: File Structuring | Design Pattern
-
 ## Lab Activity 1: Discussion
-
-**Laboratory Discussion: Discuss how you integrate the Image to the `newsfeed_card.dart` and make it dynamic whether it has an image or not.**
 
 Instead of placing the image logic directly inside `newsfeed_card.dart` with a fixed `hasImage` check, I separated it into its own reusable widget called `PostImage` (`lib/widgets/post_image.dart`) that accepts an optional `imagePath`.
 
@@ -17,9 +13,7 @@ Separating this into its own widget keeps `newsfeed_card.dart` cleaner, easier t
 
 ---
 
-## Lab Activity 1 Enhancement: Discussion
-
-**Laboratory Discussion: Discuss how you manage to do the posts and the notifications efficiently. Also, how you’ve accomplished the enhancement, state the challenges, and how you addressed them.**
+## Lab Activity 2: Discussion
 
 ### Managing Posts and Notifications Efficiently
 
@@ -40,3 +34,22 @@ Instead of manually hardcoding 10 `NewsfeedCard` widgets and 20 `NotificationWid
 - **Layout Overflow on Notifications Screen:** The initial `NotificationScreen` used a non-scrollable `Column`, which caused a `RenderFlex overflowed` error once expanded to 20 notifications. I resolved this by refactoring the layout into a scrollable `ListView.separated` widget.
 - **Missing Profile Images for Additional Users:** Only a few character avatars were stored locally in `assets/images/`. Rather than duplicating the same photos across all 10 posts, I updated `UserAvatar` to accept a nullable `avatarPath` and display a default `Icons.person` icon whenever `userAvatar` is `null`.
 - **Android Build & JDK/Gradle Compatibility:** Running the project on a newer Java environment (Java 25) initially caused Gradle and Android Gradle Plugin (AGP) compatibility errors. I resolved this by configuring the project to use OpenJDK 21 (`JavaVersion.VERSION_21`), aligning Gradle and AGP versions, and updating the Kotlin plugin configuration in `android/app/build.gradle.kts`.
+
+---
+
+## Lab Activity 3: Discussion
+
+### Integrating Reusable Widgets into `ProfileScreen`
+
+To build `ProfileScreen` (`lib/screens/profile_screen.dart`) without duplicating UI code, I imported and reused the existing modular widgets from `lib/widgets/` and connected the screen to `HomeScreen`'s `PageView` and `BottomNavigationBar`:
+
+- **Header & Profile Actions (`CustomText` & `CustomButton`):** Used `CustomText` for the profile name, follower/following counters, and tab labels, paired with `CustomButton` (both filled and `'outlined'` variants) for the **Follow** and **Message** actions.
+- **Posts Tab (`PostCard`):** Reused `PostCard` (formerly `NewsfeedCard`) inside `_posts()` to render user-specific wall posts with consistent card styling, timestamps, and like counters.
+- **About Tab (`CustomInfo`):** Reused `CustomInfo` (formerly `NotificationWidget`) inside `_about()` to display structured personal details (Education, Certifications, and Interests) with matching avatar and typography formatting.
+- **Photos Tab (`GridView.builder`):** Used `GridView.builder` with `SliverGridDelegateWithFixedCrossAxisCount` inside `_photos()` to render a responsive 2-column photo gallery with rounded corners and error/empty-path fallbacks.
+
+### Challenges Encountered and How They Were Addressed
+
+- **Supporting Both Asset and Network Images with Fallbacks:** Existing widgets like `CustomInfo` originally assumed `avatarImage` was always a non-null `NetworkImage`, which caused local asset paths (`assets/images/...`) and empty strings to fail. I addressed this by adding helper image-resolution logic (`_resolveImage` / `_getImageProvider`) across `ProfileScreen` and `CustomInfo` to automatically detect `http`/`https` URLs (`NetworkImage`), load local paths (`AssetImage`), and fall back to a default `Icons.person` icon when the value is null or empty.
+- **State Persistence During Hot Reload:** When updating the dynamic `AppBar` title list (`_titles`) in `HomeScreen` to display my profile name on the third tab, Hot Reload preserved the old `State` list in memory. I resolved this by performing a full Hot Restart so `_HomeScreenState` reinitialized with the updated title list.
+- **Registering New Local Assets:** Adding new profile and cover PNG files to `assets/images/` required declaring the asset folder in `pubspec.yaml` and running `flutter pub get` with a clean app rebuild so Flutter bundled the images properly.

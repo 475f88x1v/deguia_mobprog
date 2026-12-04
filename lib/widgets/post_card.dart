@@ -7,19 +7,19 @@ import 'package:deguia_mobprog/widgets/custom_text.dart';
 import 'package:deguia_mobprog/widgets/post_image.dart';
 import 'package:deguia_mobprog/widgets/user_avatar.dart';
 
-class NewsfeedCard extends StatefulWidget {
+class PostCard extends StatefulWidget {
   final String userName;
-  final String? userAvatar;
+  final String? avatarImage;
   final String? currentUserAvatar;
   final String postContent;
   final String date;
   final int numOfLikes;
   final String? imagePath;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
-    this.userAvatar,
+    this.avatarImage,
     this.currentUserAvatar,
     required this.postContent,
     required this.date,
@@ -28,10 +28,10 @@ class NewsfeedCard extends StatefulWidget {
   });
 
   @override
-  State<NewsfeedCard> createState() => _NewsfeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsfeedCardState extends State<NewsfeedCard> {
+class _PostCardState extends State<PostCard> {
   late int _likeCount;
   bool _isLiked = false;
 
@@ -66,7 +66,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
             Row(
               children: [
                 UserAvatar(
-                  avatarPath: widget.userAvatar,
+                  avatarPath: widget.avatarImage,
                   userName: widget.userName,
                 ),
                 SizedBox(width: screenUtilWidth),
