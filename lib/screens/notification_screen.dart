@@ -6,11 +6,19 @@ class _NotifData {
   final String name;
   final String post;
   final String description;
+  final String? avatarImage;
+  final String imageUrl;
+  final String date;
+  final int numOfLikes;
 
   const _NotifData({
     required this.name,
     required this.post,
     required this.description,
+    this.avatarImage,
+    this.imageUrl = '',
+    this.date = 'Just now',
+    this.numOfLikes = 0,
   });
 }
 
@@ -27,11 +35,19 @@ class _NotificationScreenState extends State<NotificationScreen> {
       name: 'Tony Stark',
       post: 'Avengers Tech',
       description: 'liked your post.',
+      avatarImage: 'assets/images/tony_stark.jpg',
+      imageUrl: 'assets/images/avengers_tech.png',
+      date: '2h ago',
+      numOfLikes: 120,
     ),
     _NotifData(
       name: 'Steve Rogers',
       post: 'Morning Run',
       description: 'commented on your photo.',
+      avatarImage: 'assets/images/steve_rogers.jpg',
+      imageUrl: 'assets/images/morning_run.jpg',
+      date: '3h ago',
+      numOfLikes: 85,
     ),
     _NotifData(
       name: 'Natasha Romanoff',
@@ -42,6 +58,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
       name: 'Bruce Banner',
       post: 'Gamma Research',
       description: 'liked your comment.',
+      date: '5h ago',
+      numOfLikes: 64,
     ),
     _NotifData(
       name: 'Thor Odinson',
@@ -62,6 +80,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
       name: 'Peter Parker',
       post: 'Queens Patrol',
       description: 'commented: "Awesome!"',
+      imageUrl: 'assets/images/spiderman.jpeg',
+      date: '6h ago',
+      numOfLikes: 98,
     ),
     _NotifData(
       name: 'Stephen Strange',
@@ -72,6 +93,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
       name: "T'Challa",
       post: 'Wakanda Tech',
       description: 'shared your post.',
+      imageUrl: 'assets/images/wakanda.jpeg',
+      date: '1d ago',
+      numOfLikes: 150,
     ),
     _NotifData(
       name: 'Shuri',
@@ -139,6 +163,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
             name: notif.name,
             post: notif.post,
             description: notif.description,
+            avatarImage: notif.avatarImage,
+            imageUrl: notif.imageUrl,
+            date: notif.date,
+            numOfLikes: notif.numOfLikes,
           );
         },
       ),
